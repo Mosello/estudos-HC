@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Estudos — Hermenêutica Constitucional (2º Bim.)</title>
+<style>
+  :root{
+    --bg:#0e1320; --bg2:#161d2e; --card:#1c2538; --card2:#232e46;
+    --ink:#e8edf7; --muted:#9fb0cc;
+    --line:#2c3a57; --brand:#5b8cff; --brand2:#7c5bff;
+    --good:#34d399; --bad:#f87171; --warn:#fbbf24; --gold:#ffd166;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#1d2746 0,transparent 60%),
+               radial-gradient(900px 500px at -10% 10%,#241d46 0,transparent 55%),
+               var(--bg);
+    color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 18px 80px}
+
+  /* Header */
+  header.hero{
+    background:linear-gradient(135deg,rgba(91,140,255,.18),rgba(124,91,255,.14));
+    border:1px solid var(--line); border-radius:20px; padding:26px 26px 22px; box-shadow:var(--shadow);
+  }
+  .hero .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .hero h1{margin:6px 0 6px;font-size:30px;line-height:1.15}
+  .hero p{margin:0;color:var(--muted);max-width:70ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:12.5px;background:var(--card2);border:1px solid var(--line);padding:5px 11px;border-radius:999px;color:var(--muted)}
+
+  /* Tabs */
+  nav.tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px;
+    padding:12px 0;margin:18px 0 8px;backdrop-filter:blur(8px)}
+  .tab{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--muted);
+    padding:9px 15px;border-radius:12px;font-weight:600;font-size:14.5px;transition:.15s;display:flex;gap:7px;align-items:center}
+  .tab:hover{color:var(--ink);border-color:var(--brand)}
+  .tab.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}
+
+  section.panel{display:none;animation:fade .25s ease}
+  section.panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h2.sec{font-size:21px;margin:18px 0 4px;display:flex;align-items:center;gap:10px}
+  .lead{color:var(--muted);margin:0 0 16px}
+
+  /* Resumo cards */
+  .acc{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;background:var(--card)}
+  .acc>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:17px;
+    display:flex;align-items:center;gap:12px;user-select:none}
+  .acc>summary::-webkit-details-marker{display:none}
+  .acc>summary .ic{font-size:20px}
+  .acc>summary .arrow{margin-left:auto;color:var(--muted);transition:.2s}
+  .acc[open]>summary .arrow{transform:rotate(180deg)}
+  .acc .body{padding:2px 20px 18px;border-top:1px solid var(--line)}
+  .acc .body h4{margin:16px 0 6px;color:var(--brand);font-size:15px}
+  .acc .body p{margin:6px 0;color:#d6deee}
+  .acc .body ul{margin:8px 0;padding-left:20px}
+  .acc .body li{margin:6px 0;color:#d6deee}
+
+  /* Slides */
+  .slide-stage{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--card2),var(--card));
+    min-height:340px;padding:34px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;justify-content:center}
+  .slide-stage.capa,.slide-stage.secao{align-items:center;text-align:center}
+  .slide-kick{color:var(--brand);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  .slide-stage h3{font-size:26px;margin:8px 0 14px;line-height:1.2}
+  .slide-stage.secao h3{font-size:30px;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .slide-stage ul{margin:6px 0 0;padding-left:22px}
+  .slide-stage li{margin:10px 0;font-size:17px}
+  .slide-stage .sub{color:var(--muted);font-size:16px}
+  .slide-stage .nota{margin-top:18px;color:var(--muted);font-size:15px;max-width:62ch}
+  .slide-ctrl{display:flex;align-items:center;gap:12px;margin-top:16px;justify-content:center}
+  .btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:10px 18px;border-radius:12px;font-weight:600;font-size:15px;transition:.15s}
+  .btn:hover{border-color:var(--brand)}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff}
+  .slide-count{color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+  .progress{height:6px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:14px}
+  .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.25s}
+
+  /* Flashcards */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .filter{display:flex;flex-wrap:wrap;gap:7px}
+  .ftag{cursor:pointer;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:999px}
+  .ftag.on{background:var(--brand);color:#fff;border-color:transparent}
+  .flash-wrap{perspective:1400px;margin:0 auto;max-width:620px}
+  .flash{position:relative;height:300px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+  .flash.flip{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:28px;
+    display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .face.front{background:linear-gradient(160deg,var(--card2),var(--card))}
+  .face.back{background:linear-gradient(160deg,#1a2b46,#15203a);transform:rotateY(180deg)}
+  .face .tema{position:absolute;top:14px;left:16px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .face .hint{position:absolute;bottom:14px;right:16px;font-size:12px;color:var(--muted)}
+  .face .qa{font-size:18.5px}
+  .face.front .qa{font-weight:600}
+  .flash-ctrl{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:16px}
+
+  /* Provas */
+  .q{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 20px;margin-bottom:16px}
+  .q .qh{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:8px}
+  .q .qn{font-weight:800;font-size:16px}
+  .q .src{font-size:12px;color:var(--muted);background:var(--card2);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+  .q .enun{margin:6px 0 12px;color:#e2e9f6}
+  .alts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .alt{border:1px solid var(--line);border-radius:11px;padding:11px 13px;cursor:pointer;display:flex;gap:10px;transition:.12s;background:var(--bg2)}
+  .alt:hover{border-color:var(--brand)}
+  .alt .let{font-weight:800;color:var(--muted)}
+  .alt.correct{border-color:var(--good);background:rgba(52,211,153,.12)}
+  .alt.wrong{border-color:var(--bad);background:rgba(248,113,113,.12)}
+  .alt.correct .let{color:var(--good)}
+  .alt.wrong .let{color:var(--bad)}
+  .explain{margin-top:12px;border-left:3px solid var(--brand);background:var(--card2);
+    padding:12px 14px;border-radius:0 10px 10px 0;color:#d6deee;display:none}
+  .explain.show{display:block;animation:fade .2s}
+  .explain b{color:var(--gold)}
+  .show-ans{margin-top:10px;font-size:13.5px;color:var(--brand);cursor:pointer;display:inline-block}
+
+  /* Bate-bola */
+  .bb-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .score{font-size:14px;color:var(--muted)}
+  .score b{color:var(--gold)}
+  .bb-card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--card2),var(--card));
+    padding:30px;text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+  .bb-q{font-size:22px;font-weight:700;margin-bottom:6px}
+  .bb-a{font-size:18px;color:var(--good);min-height:28px;margin-top:10px;display:none}
+  .bb-a.show{display:block;animation:fade .2s}
+  .bb-ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+
+  footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:560px){
+    .hero h1{font-size:24px}.slide-stage{padding:24px}.slide-stage h3{font-size:22px}
+    .flash{height:340px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kick">FDV • Prof. Adriano Sant'Ana Pedra</div>
+    <h1>Painel de Estudos — Hermenêutica Constitucional</h1>
+    <p>2º Bimestre. Tudo num só lugar: resumos, slides, flashcards, questões de prova e bate-bola para revisar legitimidade da justiça constitucional, controle de constitucionalidade, democracia, direitos políticos e deveres fundamentais.</p>
+    <div class="meta">
+      <span class="chip">📚 5 temas</span>
+      <span class="chip">🎴 <span id="cFlash">0</span> flashcards</span>
+      <span class="chip">📝 <span id="cProvas">0</span> questões de prova</span>
+      <span class="chip">⚡ <span id="cBB">0</span> bate-bola</span>
+      <span class="chip">🖥️ <span id="cSlides">0</span> slides</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <div class="tab active" data-p="resumos">📖 Resumos</div>
+    <div class="tab" data-p="slides">🖥️ Slides</div>
+    <div class="tab" data-p="flash">🎴 Flashcards</div>
+    <div class="tab" data-p="provas">📝 Questões</div>
+    <div class="tab" data-p="batebola">⚡ Bate-bola</div>
+  </nav>
+
+  <!-- RESUMOS -->
+  <section class="panel active" id="resumos">
+    <h2 class="sec">📖 Resumos por tema</h2>
+    <p class="lead">Clique em cada tema para expandir. O primeiro já abre para você começar.</p>
+    <div id="resumosBox"></div>
+  </section>
+
+  <!-- SLIDES -->
+  <section class="panel" id="slides">
+    <h2 class="sec">🖥️ Slides</h2>
+    <p class="lead">Use as setas ◀ ▶ do teclado ou os botões. Ideal para revisão rápida antes da prova.</p>
+    <div class="slide-stage" id="slideStage"></div>
+    <div class="progress"><i id="slideBar"></i></div>
+    <div class="slide-ctrl">
+      <button class="btn" id="prevSlide">◀ Anterior</button>
+      <span class="slide-count" id="slideCount"></span>
+      <button class="btn primary" id="nextSlide">Próximo ▶</button>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="panel" id="flash">
+    <h2 class="sec">🎴 Flashcards</h2>
+    <p class="lead">Clique no cartão para virar. Filtre por tema e embaralhe para treinar a memória.</p>
+    <div class="controls">
+      <div class="filter" id="flashFilter"></div>
+      <button class="btn" id="shuffleFlash">🔀 Embaralhar</button>
+    </div>
+    <div class="flash-wrap">
+      <div class="flash" id="flashCard">
+        <div class="face front"><div class="tema" id="fTemaF"></div><div class="qa" id="fFront"></div><div class="hint">clique para ver a resposta</div></div>
+        <div class="face back"><div class="tema" id="fTemaB"></div><div class="qa" id="fBack"></div><div class="hint">clique para voltar</div></div>
+      </div>
+    </div>
+    <div class="flash-ctrl">
+      <button class="btn" id="prevFlash">◀</button>
+      <span class="slide-count" id="flashCount"></span>
+      <button class="btn primary" id="nextFlash">▶</button>
+    </div>
+  </section>
+
+  <!-- PROVAS -->
+  <section class="panel" id="provas">
+    <h2 class="sec">📝 Questões de prova (FDV 2022)</h2>
+    <p class="lead">Questões reais das avaliações. Clique numa alternativa para conferir; veja a justificativa em cada item.</p>
+    <div id="provasBox"></div>
+  </section>
+
+  <!-- BATE-BOLA -->
+  <section class="panel" id="batebola">
+    <h2 class="sec">⚡ Bate-bola</h2>
+    <p class="lead">Resposta rápida. Pense, revele e marque se acertou. Cronometre-se!</p>
+    <div class="bb-head">
+      <div class="score">Acertos: <b id="bbHit">0</b> · Erros: <b id="bbMiss">0</b> · Carta <b id="bbIdx">1</b>/<b id="bbTot">0</b></div>
+      <button class="btn" id="bbReset">↺ Reiniciar</button>
+    </div>
+    <div class="bb-card">
+      <div class="bb-q" id="bbQ"></div>
+      <div class="bb-a" id="bbA"></div>
+    </div>
+    <div class="bb-ctrl">
+      <button class="btn primary" id="bbReveal">👁️ Revelar</button>
+      <button class="btn" id="bbHitBtn">✅ Acertei</button>
+      <button class="btn" id="bbMissBtn">❌ Errei</button>
+    </div>
+  </section>
+
+  <footer>
+    Material de estudo gerado a partir dos cadernos de Hermenêutica Constitucional (Lavinya Coutinho) e das provas da FDV (2022).<br>
+    Confira sempre os textos legais e os gabaritos oficiais. Bons estudos! 🎯
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
